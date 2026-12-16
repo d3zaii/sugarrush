@@ -2,6 +2,8 @@
 (function(){
  if(!window.matchMedia||!window.matchMedia('(max-width:820px)').matches)return;
  document.documentElement.classList.add('mobile-layout');
+ /* Re-apply after the page's later inline styles so mobile rules win the cascade. */
+ var mobileStyle=document.createElement('link');mobileStyle.rel='stylesheet';mobileStyle.href='/mobile.css';document.head.appendChild(mobileStyle);
  var priority=[document.querySelector('nav img'),document.querySelector('#splash img'),document.querySelector('.collage img'),document.querySelector('.st-img.on')];
  document.querySelectorAll('img').forEach(function(img){img.decoding='async'});
  priority.forEach(function(img){if(img){img.loading='eager';img.decoding='async'}});
